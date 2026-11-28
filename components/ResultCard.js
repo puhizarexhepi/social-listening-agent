@@ -96,7 +96,7 @@ export default function ResultCard({ post, analysisState, onAnalyze, review, onR
           </dl>
 
           <div className="analysis-source">
-            {analysisState.mode === "ai" ? "Analyzed by AI (Claude)" : "Rule-based template (no AI)"}
+            {analysisState.mode === "ai" ? "Analyzed by AI (Claude)" : "Rule-based template (add an AI key for personalized drafts)"}
             {analysisState.notice ? ` · ${analysisState.notice}` : ""}
             <button type="button" className="link-button" onClick={onAnalyze}>
               Re-analyze

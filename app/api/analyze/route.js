@@ -44,7 +44,6 @@ export async function POST(request) {
     return NextResponse.json({
       analysis: analyzeWithTemplates(cleanPost),
       mode: "template",
-      notice: "No AI key configured: using rule-based templates.",
     });
   }
 
@@ -57,7 +56,7 @@ export async function POST(request) {
     return NextResponse.json({
       analysis: analyzeWithTemplates(cleanPost),
       mode: "template",
-      notice: "The AI service could not be reached, so a rule-based template was used.",
+      notice: "The AI request failed (check your API key or connection), so a rule-based template was used.",
     });
   }
 }
