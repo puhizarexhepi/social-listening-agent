@@ -2,7 +2,9 @@
 
 A small web app that helps a life insurance team **find public posts about important life events** (a new baby, a new home, a wedding, a new business…) and **draft a thoughtful, human-reviewed reply** for each person.
 
-Built for the Amanet take-home task: *"Social Listening Outreach Agent"*. 
+Built for the Amanet take-home task: *"Social Listening Outreach Agent"*.
+
+**Live demo:** <https://social-listening-agent-one.vercel.app> (runs in template mode: no AI key is configured on the live site, see [AI and template mode](#ai-and-template-mode))
 
 > **Nothing is ever sent automatically.** The app only drafts messages. A person must review and approve every draft, then copy it and reply manually on the platform.
 
