@@ -92,6 +92,8 @@ npm start       # run the production build
 
 - **Demo data is simulated.** The 14 demo posts in `lib/demoPosts.js` were written for this project. They are not real people or real posts and have no links. Every demo card shows a "DEMO · simulated" badge and a banner above the results.
 - **Mastodon data is real and public.** It comes from Mastodon's official, documented API. Only public posts are returned. Posts marked sensitive or hidden behind a content warning are skipped. We keep only what is needed: post text, hashtags, date, public handle and the link to the post.
+- **We respect each author's opt-outs.** mastodon.social makes hashtag feeds public (no login needed), but a post being public doesn't mean its author wants to be found by tools. Posts are skipped when the author has switched off "make my posts searchable" (`indexable: false`), opted out of indexing (`noindex`), is a bot account, or has `#nobot` / `#noindex` in their bio. In testing this removed more than half of the posts, which is the intended trade-off.
+- **Rate limits and platform rules.** Each search makes at most 5 requests (the limit is 300 per 5 minutes). mastodon.social's rules require disclosing generative-AI use, so reviewers are reminded to rewrite the draft or say it was AI-assisted.
 - **Why not X/Twitter, Facebook, Instagram or Reddit?** Their APIs need paid plans, app review or login, and their terms forbid scraping. Bluesky's public search now also requires login. Instead of scraping, the app has a simple provider structure (`lib/providers/`) so an official API can be added later.
 
 ## AI and template mode
@@ -142,7 +144,7 @@ Or from the terminal: `npx vercel` (log in when asked), then `npx vercel --prod`
 - No automatic sending, posting or messaging. There is no "send" feature in the code.
 - Every draft needs explicit human approval before it can be copied.
 - Grief, loss and other sensitive moments are never treated as sales opportunities.
-- Only official APIs and public data. No scraping, no logins.
+- Only official APIs and public data. No scraping, no logins. Authors who opted out of search are never shown.
 - Nothing is stored on the server. Only recent search terms are kept in your own browser.
 - The AI is told to ignore any instructions written inside a post (prompt injection).
 - The API key stays on the server and is never sent to the browser.
