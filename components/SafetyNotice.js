@@ -15,7 +15,7 @@ export default function SafetyNotice() {
         </li>
         <li>
           <strong>Public data, official APIs only.</strong> Live results come from Mastodon&apos;s public API. No
-          scraping, no logins.
+          scraping, no logins. People who opted out of search, and bot accounts, are skipped.
         </li>
         <li>
           <strong>Sensitive moments are skipped.</strong> Posts about grief or loss are marked &quot;Do not

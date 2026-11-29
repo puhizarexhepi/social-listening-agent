@@ -110,6 +110,7 @@ export default function ResultCard({ post, analysisState, onAnalyze, review, onR
               message={review.message}
               approved={review.approved}
               postUrl={post.url}
+              isLive={!post.isDemo}
               onChange={(text) => onReviewChange({ message: text, approved: false })}
               onApprove={() => onReviewChange({ ...review, approved: true })}
               onUnapprove={() => onReviewChange({ ...review, approved: false })}

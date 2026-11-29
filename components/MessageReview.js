@@ -7,7 +7,7 @@
 
 import { useState } from "react";
 
-export default function MessageReview({ message, approved, onChange, onApprove, onUnapprove, postUrl }) {
+export default function MessageReview({ message, approved, onChange, onApprove, onUnapprove, postUrl, isLive }) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -67,6 +67,13 @@ export default function MessageReview({ message, approved, onChange, onApprove, 
       <p className="hint review-note">
         This app never sends messages. After approving, copy the text and post it yourself on the platform.
       </p>
+      {isLive && (
+        <p className="hint review-note">
+          Platform rules: mastodon.social requires generative-AI use to be disclosed, so rewrite the draft in your own
+          words or mention it was AI-assisted. Contact each person once, and never again if they don&apos;t reply or
+          block you.
+        </p>
+      )}
     </div>
   );
 }
